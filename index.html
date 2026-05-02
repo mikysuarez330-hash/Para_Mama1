@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Mamá 💖</title>
+
+<link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+<div id="estrellasFondo"></div> 
+<!-- 🔐 LOGIN -->
+<div id="bloqueo">
+    <div class="card">
+        <h1>💖 Para la mejor Mamá del mundo 💖</h1>
+        <p>Descubre la clave 💌</p>
+
+        <div id="pista">💭 Pista: Es algo muy nuestro...</div>
+
+        <input type="text" id="pass">
+        <button onclick="verificar()">Entrar 💖</button>
+
+        <span id="error"></span>
+    </div>
+</div>
+
+<!-- 💖 CONTENIDO -->
+<div id="contenido" style="display:none">
+
+<div class="nombre">💖 Para Mamá 💖</div>
+
+<div id="topbar">
+    <img src="perfil.jpeg" class="avatar">
+    <div class="info">
+        <div class="nombreTop">Mamá 💖</div>
+        <div id="estado">🟢 en línea</div>
+    </div>
+</div>
+
+<div id="contador"></div>
+
+<div id="chat"></div>
+
+<div id="texto"></div>
+
+<img src="imagen (2).jpeg" class="foto">
+
+<center>
+<button onclick="activarTodo()">💖 Toca para musica 🎵 </button>
+</center>
+
+<audio id="musica" loop>
+<source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

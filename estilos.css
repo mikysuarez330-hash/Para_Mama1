@@ -1,0 +1,309 @@
+body{
+    margin:0;
+    overflow:hidden;
+    font-family:Arial;
+    background:black;
+    color:white;
+    background: radial-gradient(circle at center, #000, #020024);
+}
+
+/* 🔐 BLOQUEO */
+#bloqueo{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background: radial-gradient(circle, #ff758c, #ff7eb3, #000);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* 💎 CARD */
+.card{
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 0 30px rgba(255,255,255,0.2);
+    animation:entrada 1s ease;
+}
+
+.card input{
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    margin:10px;
+    width:80%;
+    text-align:center;
+}
+
+.card button{
+    padding:12px 20px;
+    border:none;
+    border-radius:20px;
+    background: linear-gradient(45deg, pink, red);
+    color:white;
+    cursor:pointer;
+}
+
+#error{color:#ffcccc;margin-top:10px;}
+
+#pista{margin:15px;font-style:italic;color:#ffe6e6;}
+
+@keyframes entrada{
+    from{opacity:0; transform:scale(0.7);}
+    to{opacity:1; transform:scale(1);}
+}
+
+/* 🌌 ESTRELLAS */
+.estrella{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+}
+
+/* 🌠 FUGAZ */
+.fugaz{
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:white;
+    box-shadow:0 0 10px white;
+    animation:fugaz 1s linear;
+}
+@keyframes fugaz{
+    to{transform:translate(300px,300px);opacity:0;}
+}
+
+/* 💬 CHAT */
+#chat{height:50vh;overflow:auto;padding:10px;}
+.msg{
+    padding:10px;
+    margin:8px;
+    border-radius:10px;
+    max-width:70%;
+    position:relative;
+    animation:fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(10px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.mio{
+    background:#DCF8C6;
+    color:black;
+    margin-left:auto;
+}
+
+.mama{
+    background:#fff;
+    color:black;
+}
+
+.msg small{
+    display:block;
+    font-size:0.7em;
+    text-align:right;
+    opacity:0.6;
+}
+
+/* 🎯 NOMBRE */
+.nombre{
+    text-align:center;
+    font-size:2em;
+    animation:glow 2s infinite alternate;
+}
+@keyframes glow{
+    from{text-shadow:0 0 10px pink;}
+    to{text-shadow:0 0 30px red;}
+}
+
+/* 💖 TEXTO */
+#texto{text-align:center;padding:10px;}
+
+/* 📸 FOTO FONDO */
+.foto{
+position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    width: 320px;
+    opacity: 0.18;
+    filter: blur(3px) brightness(0.8);
+    z-index: 0;
+    transition: 1s;
+    pointer-events: none;
+}
+
+/* CONTENIDO ENCIMA */
+#contenido{
+    position: relative;
+    z-index: 2;
+}
+
+/* ❤️ CORAZONES */
+.corazon{
+    position:absolute;
+    animation:subir 5s linear;
+}
+@keyframes subir{
+    from{transform:translateY(100vh);}
+    to{transform:translateY(-10vh);opacity:0;}
+}
+
+/* 💥 EXPLOSIÓN */
+.corazonBoom{
+    position:absolute;
+    transform: translate(-50%,-50%);
+    font-size: 24px;
+    animation: boom 1.5s ease-out forwards;
+}
+@keyframes boom{
+    to{
+        transform: translate(var(--x), var(--y)) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* 🌌 CAPA BASE */
+#estrellasFondo{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:0;
+    overflow:hidden;
+    pointer-events:none;
+}
+
+/* ⭐ estrellas normales */
+.star{
+    position:absolute;
+    background:white;
+    border-radius:50%;
+    opacity:0.8;
+    animation: parpadeo 2s infinite alternate;
+}
+
+/* ✨ parpadeo */
+@keyframes parpadeo{
+    from{opacity:0.3;}
+    to{opacity:1;}
+}
+
+/* 🌌 capas de profundidad */
+.capa1{ animation: moverLento linear infinite; }
+.capa2{ animation: moverMedio linear infinite; }
+.capa3{ animation: moverRapido linear infinite; }
+
+/* velocidades distintas */
+@keyframes moverLento{
+    from{transform: translateY(-10vh);}
+    to{transform: translateY(110vh);}
+}
+
+@keyframes moverMedio{
+    from{transform: translateY(-10vh);}
+    to{transform: translateY(110vh);}
+}
+
+@keyframes moverRapido{
+    from{transform: translateY(-10vh);}
+    to{transform: translateY(110vh);}
+}
+
+/* 🌠 estrella fugaz REAL */
+.fugazReal{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    box-shadow:0 0 10px white, 0 0 20px white;
+    opacity:1;
+    transform: rotate(45deg);
+    animation: fugazDiagonal 1s linear forwards;
+}
+
+@keyframes fugazDiagonal{
+    from{
+        transform: translate(0,0) rotate(45deg);
+        opacity:1;
+    }
+    to{
+        transform: translate(400px,400px) rotate(45deg);
+        opacity:0;
+    }
+}
+
+#topbar{
+    display:flex;
+    align-items:center;
+    padding:10px;
+    background:#075E54;
+    color:white;
+}
+
+.avatar{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    margin-right:10px;
+}
+
+.nombreTop{
+    font-weight:bold;
+}
+
+.perfil{
+    font-weight:bold;
+}
+
+#estado{
+    font-size:0.9em;
+    color:#00ff88;
+}
+/* 💬 escribiendo */
+.escribiendo {
+    display: inline-block;
+    padding: 10px;
+    background: #202c33;
+    border-radius: 10px;
+    margin: 10px;
+}
+
+.escribiendo span {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+    margin: 0 2px;
+    animation: blink 1.4s infinite;
+}
+
+.escribiendo span:nth-child(2){
+    animation-delay: .2s;
+}
+.escribiendo span:nth-child(3){
+    animation-delay: .4s;
+}
+
+@keyframes blink {
+    0%, 80%, 100% {opacity: 0;}
+    40% {opacity: 1;}
+}
+
+/* 💌 CARTA */
+.carta{
+    position:absolute;
+    background:white;
+    color:black;
+    padding:10px;
+    border-radius:10px;
+}
+button{padding:10px;margin:5px;border:none;border-radius:10px;background:pink;}
